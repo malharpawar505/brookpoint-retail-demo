@@ -1,0 +1,21 @@
+Store Key,Store,City,State,Region,Store Type
+1,New York Flagship,New York,NY,Northeast,Flagship
+2,Boston,Boston,MA,Northeast,Standard
+3,Philadelphia,Philadelphia,PA,Northeast,Standard
+4,Atlanta,Atlanta,GA,Southeast,Standard
+5,Miami,Miami,FL,Southeast,Standard
+6,Charlotte Outlet,Charlotte,NC,Southeast,Outlet
+7,Chicago Flagship,Chicago,IL,Midwest,Flagship
+8,Minneapolis,Minneapolis,MN,Midwest,Standard
+9,Columbus,Columbus,OH,Midwest,Standard
+10,Dallas,Dallas,TX,Southwest,Standard
+11,Phoenix,Phoenix,AZ,Southwest,Standard
+12,Austin Outlet,Austin,TX,Southwest,Outlet
+13,Los Angeles Flagship,Los Angeles,CA,West,Flagship
+14,Seattle,Seattle,WA,West,Standard
+15,Denver,Denver,CO,West,Standard
+100,Online - Northeast,Online,-,Northeast,Online
+101,Online - Southeast,Online,-,Southeast,Online
+102,Online - Midwest,Online,-,Midwest,Online
+103,Online - Southwest,Online,-,Southwest,Online
+104,Online - West,Online,-,West,Online

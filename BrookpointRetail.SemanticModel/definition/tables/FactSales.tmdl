@@ -1,0 +1,152 @@
+table FactSales
+	lineageTag: f137619e-3818-5a3b-929e-60367cf1b16f
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: e3afced8-927f-5a2e-95c0-ebac5e664995
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Line'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 45eaef4d-231e-50b7-bcd0-1d972660a468
+		summarizeBy: none
+		sourceColumn: Order Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 434cc8e6-b22f-5a88-87af-7ebf7238d84b
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 72af81d6-667a-5e97-b64c-f97b9b4b3f1c
+		summarizeBy: none
+		sourceColumn: Product Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Channel Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e2e6ea84-b77c-5984-a66e-c608511c17c9
+		summarizeBy: none
+		sourceColumn: Channel Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 973118fa-d8cf-5617-8184-83fbd5d44652
+		summarizeBy: none
+		sourceColumn: Store Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 29baf78e-dcb1-54a2-abfb-b8fe6ba833dc
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 2bdda949-b67e-58df-bb17-93f9d10145b4
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: bce8f9d9-1e6b-56b2-a721-2799b5159643
+		summarizeBy: none
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Sales'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: ac1d394a-6813-5369-8dba-579143fbb909
+		summarizeBy: sum
+		sourceColumn: Gross Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Amount'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 31fc8465-f7d6-529d-8d27-ab5e449026ec
+		summarizeBy: sum
+		sourceColumn: Discount Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Net Sales'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 6cb264f0-7d03-5764-a9b3-88ca33eee859
+		summarizeBy: sum
+		sourceColumn: Net Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: a6c9d892-ae05-5cfb-b742-a8282f36d5ed
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column Promotion
+		dataType: string
+		lineageTag: 6d08e5a5-9525-5d64-950f-d6a9d783a9c5
+		summarizeBy: none
+		sourceColumn: Promotion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataFolderUrl, [RelativePath = "FactSales.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Order ID", type text}, {"Order Line", Int64.Type}, {"Order Date", type date}, {"Product Key", Int64.Type}, {"Channel Key", Int64.Type}, {"Store Key", Int64.Type}, {"Customer Key", Int64.Type}, {"Quantity", Int64.Type}, {"Unit Price", Currency.Type}, {"Gross Sales", Currency.Type}, {"Discount Amount", Currency.Type}, {"Net Sales", Currency.Type}, {"Cost", Currency.Type}, {"Promotion", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

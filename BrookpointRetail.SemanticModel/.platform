@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Brookpoint Retail Demo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4c1ede2a-20c5-5414-ab03-87af33899baf"
+  }
+}

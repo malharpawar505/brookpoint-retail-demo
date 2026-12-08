@@ -1,0 +1,259 @@
+table _Measures
+	lineageTag: e18231b4-d2b2-5629-84d2-4aa4e6e1babc
+
+	measure 'Net Sales' = SUM ( FactSales[Net Sales] )
+		formatString: \$#,0
+		displayFolder: 1 Sales
+		lineageTag: 747827bf-fa9f-53b2-bc64-53df60ad68a8
+
+	measure 'Gross Sales' = SUM ( FactSales[Gross Sales] )
+		formatString: \$#,0
+		displayFolder: 1 Sales
+		lineageTag: 1abcc19c-1d88-582a-8be0-aad3574daef7
+
+	measure 'Discount Amount' = SUM ( FactSales[Discount Amount] )
+		formatString: \$#,0
+		displayFolder: 1 Sales
+		lineageTag: 8931bc07-e528-59c2-b719-18d9b0a4cf40
+
+	measure 'Discount %' = DIVIDE ( [Discount Amount], [Gross Sales] )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: efc7866b-5473-5306-8ee9-15397dfa9fa3
+
+	measure 'Units Sold' = SUM ( FactSales[Quantity] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 878497e0-14fb-5e01-bb81-971bd5aca251
+
+	measure Orders = DISTINCTCOUNT ( FactSales[Order ID] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: f92e5596-e3fe-553b-b231-810de9cced57
+
+	measure 'Average Order Value' = DIVIDE ( [Net Sales], [Orders] )
+		formatString: \$#,0.00
+		displayFolder: 1 Sales
+		lineageTag: 22220c63-1efe-5d86-a59d-a493437433ab
+
+	measure 'Units per Order' = DIVIDE ( [Units Sold], [Orders] )
+		formatString: 0.00
+		displayFolder: 1 Sales
+		lineageTag: f073250a-1f3d-5e04-bbde-f580b1f16415
+
+	measure 'Average Selling Price' = DIVIDE ( [Net Sales], [Units Sold] )
+		formatString: \$#,0.00
+		displayFolder: 1 Sales
+		lineageTag: 6703703b-9c62-5f2d-9b7a-8715e392981d
+
+	measure COGS = SUM ( FactSales[Cost] )
+		formatString: \$#,0
+		displayFolder: 2 Profitability
+		lineageTag: c68af40d-1962-51e0-ba87-6c6adef51dd3
+
+	measure 'Gross Margin' = [Net Sales] - [COGS]
+		formatString: \$#,0
+		displayFolder: 2 Profitability
+		lineageTag: 40f4149c-0f20-5461-8a6e-cdba24e52e12
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Margin], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: 2 Profitability
+		lineageTag: 09791ed6-8226-59f4-bdf1-bd158f0198a0
+
+	measure 'Net Sales LY' = CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+		formatString: \$#,0
+		displayFolder: 3 Time Intelligence
+		lineageTag: cc51e22d-210d-5651-9cc3-f258a2ec110c
+
+	measure 'Net Sales YoY' = IF ( NOT ISBLANK ( [Net Sales LY] ), [Net Sales] - [Net Sales LY] )
+		formatString: \$#,0
+		displayFolder: 3 Time Intelligence
+		lineageTag: 7c0b2bba-abe6-58fb-a93d-e049320c5859
+
+	measure 'Net Sales YoY %' = DIVIDE ( [Net Sales YoY], [Net Sales LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Time Intelligence
+		lineageTag: cc4226d7-b674-57a6-99f2-11d7c09c4081
+
+	measure 'Net Sales YTD' = TOTALYTD ( [Net Sales], DimDate[Date] )
+		formatString: \$#,0
+		displayFolder: 3 Time Intelligence
+		lineageTag: 084640d9-2992-5382-9178-a994ae262011
+
+	measure 'Net Sales YTD LY' = CALCULATE ( [Net Sales YTD], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+		formatString: \$#,0
+		displayFolder: 3 Time Intelligence
+		lineageTag: 88c3a150-bea7-5813-a5f0-33751472f254
+
+	measure 'Gross Margin % LY' = CALCULATE ( [Gross Margin %], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+		formatString: 0.0%
+		displayFolder: 3 Time Intelligence
+		lineageTag: 7ea6baec-afda-58bc-8aeb-72a3feb80e0f
+
+	measure 'Gross Margin % Change (pts)' = IF ( NOT ISBLANK ( [Gross Margin % LY] ), ( [Gross Margin %] - [Gross Margin % LY] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3 Time Intelligence
+		lineageTag: f8a933b7-2cf4-5adc-a3dc-7b623a1a96de
+
+	measure 'Orders LY' = CALCULATE ( [Orders], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+		formatString: #,0
+		displayFolder: 3 Time Intelligence
+		lineageTag: 7003bf6e-02e2-5a07-bdaa-285b47b892ca
+
+	measure 'Average Order Value LY' = CALCULATE ( [Average Order Value], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+		formatString: \$#,0.00
+		displayFolder: 3 Time Intelligence
+		lineageTag: aa2b606b-4272-5d20-804f-28cfff659289
+
+	measure 'Sales Target' = SUM ( FactTargets[Sales Target] )
+		formatString: \$#,0
+		displayFolder: 4 Targets
+		lineageTag: 537d85ab-8d80-59f2-bb58-5a6f4595daac
+
+	measure 'Sales vs Target' = IF ( NOT ISBLANK ( [Sales Target] ), [Net Sales] - [Sales Target] )
+		formatString: \$#,0
+		displayFolder: 4 Targets
+		lineageTag: f9bda691-33ce-5fc5-89fc-a7c71a3acf08
+
+	measure 'Sales vs Target %' = DIVIDE ( [Net Sales], [Sales Target] ) - IF ( NOT ISBLANK ( [Sales Target] ), 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 4 Targets
+		lineageTag: efbffeea-c4bb-5f2d-b42e-23833b5b59a7
+
+	measure 'Digital Net Sales' = CALCULATE ( [Net Sales], DimChannel[Channel Type] = "Digital" )
+		formatString: \$#,0
+		displayFolder: 5 Channels & Customers
+		lineageTag: 8637dc5d-92ce-52b2-8c06-f1a8c7dc2c0e
+
+	measure 'Digital Share %' = DIVIDE ( [Digital Net Sales], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: 5 Channels & Customers
+		lineageTag: 2da80e1a-de27-5b49-8722-48087e6cd7ed
+
+	measure Customers = DISTINCTCOUNT ( FactSales[Customer Key] )
+		formatString: #,0
+		displayFolder: 5 Channels & Customers
+		lineageTag: fcab58c4-7e81-53ee-8ad9-73655886aa29
+
+	measure 'New Customers' =
+			VAR _start = MIN ( DimDate[Date] )
+			VAR _end = MAX ( DimDate[Date] )
+			RETURN
+			    CALCULATE (
+			        [Customers],
+			        KEEPFILTERS ( DimCustomer[First Order Date] >= _start && DimCustomer[First Order Date] <= _end )
+			    )
+		formatString: #,0
+		displayFolder: 5 Channels & Customers
+		lineageTag: edeea435-5a98-52da-a654-b49017321a59
+
+	measure 'Returning Customers' = [Customers] - [New Customers]
+		formatString: #,0
+		displayFolder: 5 Channels & Customers
+		lineageTag: f740c45b-0765-5647-b498-9598facd314b
+
+	measure 'Net Sales per Customer' = DIVIDE ( [Net Sales], [Customers] )
+		formatString: \$#,0.00
+		displayFolder: 5 Channels & Customers
+		lineageTag: f116f715-6b90-565b-a954-0d6be8b7c697
+
+	measure 'Returned Units' = SUM ( FactReturns[Returned Units] )
+		formatString: #,0
+		displayFolder: 6 Returns
+		lineageTag: 569484e3-fd59-51c5-ab19-b078d77cc971
+
+	measure 'Refund Amount' = SUM ( FactReturns[Refund Amount] )
+		formatString: \$#,0
+		displayFolder: 6 Returns
+		lineageTag: 7bd50d19-da81-5642-8791-394668f85264
+
+	measure 'Return Rate %' = DIVIDE ( [Returned Units], [Units Sold] )
+		formatString: 0.0%
+		displayFolder: 6 Returns
+		lineageTag: 57a75b39-e691-5581-9934-0a73d6944ad5
+
+	measure 'Refunds % of Sales' = DIVIDE ( [Refund Amount], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: 6 Returns
+		lineageTag: d590212b-e797-5c3b-9efe-bf1e22cafc61
+
+	measure 'Inventory Units' =
+			VAR _lastSnapshot = CALCULATE ( MAX ( FactInventory[Snapshot Date] ) )
+			RETURN
+			    CALCULATE ( SUM ( FactInventory[On Hand Units] ), FactInventory[Snapshot Date] = _lastSnapshot )
+		formatString: #,0
+		displayFolder: 7 Inventory
+		lineageTag: 168bf8d1-5e8b-5930-850d-ea990d880429
+
+	measure 'Inventory Value' =
+			VAR _lastSnapshot = CALCULATE ( MAX ( FactInventory[Snapshot Date] ) )
+			RETURN
+			    CALCULATE ( SUM ( FactInventory[On Hand Value] ), FactInventory[Snapshot Date] = _lastSnapshot )
+		formatString: \$#,0
+		displayFolder: 7 Inventory
+		lineageTag: 99615934-4b68-5b7f-905a-faea462f4d77
+
+	measure 'Units On Order' =
+			VAR _lastSnapshot = CALCULATE ( MAX ( FactInventory[Snapshot Date] ) )
+			RETURN
+			    CALCULATE ( SUM ( FactInventory[Units On Order] ), FactInventory[Snapshot Date] = _lastSnapshot )
+		formatString: #,0
+		displayFolder: 7 Inventory
+		lineageTag: 4f5eed78-3918-5f80-b441-2a3429e90b10
+
+	measure 'Avg Daily Units Sold (90d)' =
+			VAR _end = CALCULATE ( MAX ( FactInventory[Snapshot Date] ) )
+			VAR _units =
+			    CALCULATE ( [Units Sold], DATESINPERIOD ( DimDate[Date], _end, -90, DAY ) )
+			RETURN
+			    DIVIDE ( _units, 90 )
+		formatString: #,0.0
+		displayFolder: 7 Inventory
+		lineageTag: d608330f-3d49-51d1-9297-7a8d3f7ba96b
+
+	measure 'Days of Cover' = DIVIDE ( [Inventory Units], [Avg Daily Units Sold (90d)] )
+		formatString: #,0.0
+		displayFolder: 7 Inventory
+		lineageTag: bb58a065-8471-57d1-8219-4ddb994801d8
+
+	measure 'Sell-Through %' = DIVIDE ( [Units Sold], [Units Sold] + [Inventory Units] )
+		formatString: 0.0%
+		displayFolder: 7 Inventory
+		lineageTag: a2461f22-d2af-5a43-a259-5c436775348d
+
+	measure 'Low-Cover SKUs (<14 days)' =
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( DimProduct[Product Key] ),
+			        VAR _cover = [Days of Cover]
+			        RETURN NOT ISBLANK ( _cover ) && _cover < 14
+			    )
+			)
+		formatString: #,0
+		displayFolder: 7 Inventory
+		lineageTag: 23ccff62-b8a3-5f48-8e15-64dbe4d6f2df
+
+	measure 'Data As Of' = "Demo data through " & FORMAT ( CALCULATE ( MAX ( FactSales[Order Date] ), REMOVEFILTERS () ), "d mmm yyyy" )
+		displayFolder: 8 Labels
+		lineageTag: 80f56e15-3fd1-573d-a450-cb0edc7d3393
+
+	column Dummy
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a18ef180-9686-5b4a-80a8-9dba0c456248
+		summarizeBy: none
+		sourceColumn: Dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Dummy = Int64.Type], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,82 @@
+table DimProduct
+	lineageTag: 630a08b6-4924-55af-90dd-12150bd38be1
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9660a4a5-7e7e-5646-98c3-7d2f861c8a38
+		summarizeBy: none
+		sourceColumn: Product Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: f92d050d-420d-5c87-9e78-1349be90e70d
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 4f29d0a8-a5a1-5d67-9b42-80e21ab33312
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: d768d6a4-bbc5-582e-ba2a-94eebff80206
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 47d1b27b-a427-506f-a195-f563f0f1ec31
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 2c89e7fd-0296-57f1-ac2b-4d533709e3a3
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price'
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: 87bdca4a-1dd4-5c3e-9e8d-7b67af4f6260
+		summarizeBy: none
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Cost'
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: 6214f9c7-b091-52ec-8c16-8611c6b34f1e
+		summarizeBy: none
+		sourceColumn: Unit Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataFolderUrl, [RelativePath = "DimProduct.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Product Key", Int64.Type}, {"SKU", type text}, {"Product", type text}, {"Subcategory", type text}, {"Category", type text}, {"Brand", type text}, {"Unit Price", Currency.Type}, {"Unit Cost", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

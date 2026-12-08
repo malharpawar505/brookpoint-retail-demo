@@ -1,0 +1,46 @@
+table FactTargets
+	lineageTag: 8cf0d98e-2f26-5534-82ff-d24dc4a0e1e6
+
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: cb1dcb6d-8ea0-51a9-ac3d-61c354dab535
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Channel Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 75db67dd-955c-5579-bfc6-8450ad5ca52d
+		summarizeBy: none
+		sourceColumn: Channel Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Target'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: e007abdb-b660-50ef-83e5-596155c6d014
+		summarizeBy: sum
+		sourceColumn: Sales Target
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactTargets = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataFolderUrl, [RelativePath = "FactTargets.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Month Start", type date}, {"Channel Key", Int64.Type}, {"Sales Target", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

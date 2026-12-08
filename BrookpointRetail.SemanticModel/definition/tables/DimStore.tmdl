@@ -1,0 +1,66 @@
+table DimStore
+	lineageTag: bab50ff1-41e8-5bdc-a427-0a08b9b14b1a
+
+	column 'Store Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4ad528ea-cb95-5417-87fb-fe917f985ff1
+		summarizeBy: none
+		sourceColumn: Store Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Store
+		dataType: string
+		lineageTag: 91440f36-15c4-533a-a125-7ecd0c24c8ac
+		summarizeBy: none
+		sourceColumn: Store
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 7ba43e92-f610-5ded-b2b4-82d19cc5c80d
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: fd08ca02-3854-56a4-a08d-f5efb11c61ed
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 4299d06c-9f2c-5409-9773-61f0fa8884fd
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Type'
+		dataType: string
+		lineageTag: f057e824-3bad-5ce4-855f-9f130826de3e
+		summarizeBy: none
+		sourceColumn: Store Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimStore = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataFolderUrl, [RelativePath = "DimStore.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Store Key", Int64.Type}, {"Store", type text}, {"City", type text}, {"State", type text}, {"Region", type text}, {"Store Type", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

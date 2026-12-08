@@ -1,0 +1,51 @@
+table DimChannel
+	lineageTag: b711dc2b-3812-54ba-a930-dc1bb5bfcf60
+
+	column 'Channel Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1fb726e7-0c00-576d-b6c7-afbe8c6bd0ca
+		summarizeBy: none
+		sourceColumn: Channel Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: fc6ba357-7a5b-550c-80ab-04ef13b32fca
+		summarizeBy: none
+		sourceColumn: Channel
+		sortByColumn: 'Channel Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Channel Type'
+		dataType: string
+		lineageTag: 376f2159-ef85-5276-9b85-a124f67c3153
+		summarizeBy: none
+		sourceColumn: Channel Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Channel Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f928bfd-e331-5d88-ba51-fcc8305058f1
+		summarizeBy: none
+		sourceColumn: Channel Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimChannel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataFolderUrl, [RelativePath = "DimChannel.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Channel Key", Int64.Type}, {"Channel", type text}, {"Channel Type", type text}, {"Channel Sort", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

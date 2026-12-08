@@ -1,0 +1,112 @@
+table FactReturns
+	lineageTag: 274ecd97-dbd0-5c33-a979-1a9cdb87ab3e
+
+	column 'Return ID'
+		dataType: string
+		isHidden
+		lineageTag: 299f7920-54ee-5ca5-8afd-98784bc06939
+		summarizeBy: none
+		sourceColumn: Return ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order ID'
+		dataType: string
+		isHidden
+		lineageTag: 4f2447d2-cac7-51c3-9be7-4812351bf32c
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Line'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ffa9cdf4-6dd6-5f83-9a06-63b95176b25f
+		summarizeBy: none
+		sourceColumn: Order Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Return Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 1f0e29d8-8949-58a4-be54-ecdb66a7afd8
+		summarizeBy: none
+		sourceColumn: Return Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4229f196-3eca-5b61-a280-9fa35a1b1279
+		summarizeBy: none
+		sourceColumn: Product Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Channel Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 42704b59-0ecf-52e6-82dd-62734a31efe0
+		summarizeBy: none
+		sourceColumn: Channel Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cbfa5496-314e-5196-9205-ba0c565374d4
+		summarizeBy: none
+		sourceColumn: Store Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Returned Units'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 4f10f433-852a-5716-bc6f-a1aad5ab404e
+		summarizeBy: sum
+		sourceColumn: Returned Units
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Refund Amount'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 7767f4de-7f31-51f5-ab6a-707b560155d2
+		summarizeBy: sum
+		sourceColumn: Refund Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Return Reason'
+		dataType: string
+		lineageTag: d4477da9-200c-5832-92a3-e4b4646f27b7
+		summarizeBy: none
+		sourceColumn: Return Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactReturns = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataFolderUrl, [RelativePath = "FactReturns.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Return ID", type text}, {"Order ID", type text}, {"Order Line", Int64.Type}, {"Return Date", type date}, {"Product Key", Int64.Type}, {"Channel Key", Int64.Type}, {"Store Key", Int64.Type}, {"Returned Units", Int64.Type}, {"Refund Amount", Currency.Type}, {"Return Reason", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

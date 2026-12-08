@@ -1,0 +1,4 @@
+expression DataFolderUrl = "https://raw.githubusercontent.com/malharpawar505/brookpoint-retail-demo/main/data/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 818d98ae-cb8f-5b95-82f4-288d244a0bfa
+
+	annotation PBI_ResultType = Text

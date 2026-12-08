@@ -1,0 +1,38 @@
+{
+  "name": "Brookpoint",
+  "dataColors": [
+    "#0D3B66",
+    "#1FC8DB",
+    "#4B7BA6",
+    "#8FD6E1",
+    "#F4A259",
+    "#2A9D8F",
+    "#E76F51",
+    "#5B6770"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2A37",
+  "tableAccent": "#1FC8DB",
+  "good": "#2A9D8F",
+  "neutral": "#F4A259",
+  "bad": "#E76F51",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0D3B66"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#1F2A37"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F2A37"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#5B6770"
+    }
+  }
+}

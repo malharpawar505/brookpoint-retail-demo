@@ -1,0 +1,51 @@
+relationship 18f45eeb-9e89-5930-8c40-8aee14f4ba3e
+	fromColumn: FactSales.'Order Date'
+	toColumn: DimDate.Date
+
+relationship 27bf6252-2241-5758-a479-051550924b78
+	fromColumn: FactSales.'Product Key'
+	toColumn: DimProduct.'Product Key'
+
+relationship 7853c063-c129-5f6b-b8ae-b33747fee7b8
+	fromColumn: FactSales.'Channel Key'
+	toColumn: DimChannel.'Channel Key'
+
+relationship ee78c29b-ba80-580e-8df8-6f1e3fa0bcc6
+	fromColumn: FactSales.'Store Key'
+	toColumn: DimStore.'Store Key'
+
+relationship b813338b-1193-52e7-8077-8e146330aab5
+	fromColumn: FactSales.'Customer Key'
+	toColumn: DimCustomer.'Customer Key'
+
+relationship c72ab16a-b9ea-5907-ad54-18090db861f6
+	fromColumn: FactReturns.'Return Date'
+	toColumn: DimDate.Date
+
+relationship 42fed259-434e-5871-91b9-3729eff075d2
+	fromColumn: FactReturns.'Product Key'
+	toColumn: DimProduct.'Product Key'
+
+relationship 91b3b20b-79ec-56ca-b14d-3d3f8e179ec0
+	fromColumn: FactReturns.'Channel Key'
+	toColumn: DimChannel.'Channel Key'
+
+relationship 0517ae2d-5fd5-5eef-ac80-026af91326bf
+	fromColumn: FactReturns.'Store Key'
+	toColumn: DimStore.'Store Key'
+
+relationship 6c21731b-0d9f-53fa-806b-75cd7e1829ac
+	fromColumn: FactInventory.'Snapshot Date'
+	toColumn: DimDate.Date
+
+relationship c734d72b-f7bb-522c-b033-39a03bf6f418
+	fromColumn: FactInventory.'Product Key'
+	toColumn: DimProduct.'Product Key'
+
+relationship 99ff4377-dad1-5ab7-b1d9-b8d3043f336a
+	fromColumn: FactTargets.'Month Start'
+	toColumn: DimDate.Date
+
+relationship 6d7aef68-64b6-5912-a264-9e60732595fa
+	fromColumn: FactTargets.'Channel Key'
+	toColumn: DimChannel.'Channel Key'

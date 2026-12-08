@@ -1,0 +1,66 @@
+table FactInventory
+	lineageTag: fe572bee-8a68-5613-aded-f23aeb6e1792
+
+	column 'Snapshot Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 7d1a0b31-1ff5-5be4-bed5-6d5f7391a365
+		summarizeBy: none
+		sourceColumn: Snapshot Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8587cc95-196b-5860-a9d1-e83b0b64c051
+		summarizeBy: none
+		sourceColumn: Product Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'On Hand Units'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 09299b2b-6766-58a2-a211-17ce7f4e4a66
+		summarizeBy: sum
+		sourceColumn: On Hand Units
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'On Hand Value'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 5f3b9691-cfa0-5ecf-b3f1-601b43b409f2
+		summarizeBy: sum
+		sourceColumn: On Hand Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Units On Order'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 770cc3df-4f7e-5b89-a622-1b09fc1e4e7c
+		summarizeBy: sum
+		sourceColumn: Units On Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactInventory = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataFolderUrl, [RelativePath = "FactInventory.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Snapshot Date", type date}, {"Product Key", Int64.Type}, {"On Hand Units", Int64.Type}, {"On Hand Value", Currency.Type}, {"Units On Order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

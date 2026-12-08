@@ -1,0 +1,138 @@
+Product Key,SKU,Product,Subcategory,Category,Brand,Unit Price,Unit Cost
+1,LF-0001,Slate Sofa A,Sofas,Furniture,Oakhaven,425.99,232.15
+2,LF-0002,Urban Sofa B,Sofas,Furniture,Brightline,234.99,128.85
+3,LF-0003,Classic Sofa C,Sofas,Furniture,Oakhaven,471.99,237.26
+4,LF-0004,Urban Sofa D,Sofas,Furniture,Larkfield,549.99,290.88
+5,LF-0005,Marble Sofa E,Sofas,Furniture,Oakhaven,226.99,122.32
+6,LF-0006,Oak Sofa F,Sofas,Furniture,Larkfield,282.99,144.94
+7,LF-0007,Marble Table A,Tables,Furniture,Oakhaven,929.99,448.41
+8,LF-0008,Slate Table B,Tables,Furniture,Casa Mira,347.99,187.21
+9,LF-0009,Coastal Table C,Tables,Furniture,Larkfield,198.99,98.19
+10,LF-0010,Modern Table D,Tables,Furniture,Oakhaven,738.99,386.0
+11,LF-0011,Velvet Table E,Tables,Furniture,Oakhaven,801.99,404.09
+12,LF-0012,Oak Table F,Tables,Furniture,Brightline,370.99,194.73
+13,LF-0013,Coastal Table G,Tables,Furniture,Brightline,772.99,404.79
+14,LF-0014,Marble Chair A,Chairs,Furniture,Casa Mira,950.99,550.52
+15,LF-0015,Heritage Chair B,Chairs,Furniture,Larkfield,630.99,324.23
+16,LF-0016,Marble Chair C,Chairs,Furniture,Casa Mira,1180.99,641.67
+17,LF-0017,Slate Chair D,Chairs,Furniture,Larkfield,286.99,134.18
+18,LF-0018,Classic Chair E,Chairs,Furniture,Oakhaven,252.99,149.17
+19,LF-0019,Classic Storage A,Storage,Furniture,Casa Mira,489.99,232.11
+20,LF-0020,Coastal Storage B,Storage,Furniture,Casa Mira,417.99,196.95
+21,LF-0021,Slate Storage C,Storage,Furniture,Oakhaven,1185.99,621.0
+22,LF-0022,Velvet Storage D,Storage,Furniture,Brightline,388.99,200.44
+23,LF-0023,Coastal Storage E,Storage,Furniture,Oakhaven,407.99,185.2
+24,LF-0024,Marble Wall Art A,Wall Art,Home Decor,Casa Mira,30.99,12.4
+25,LF-0025,Urban Wall Art B,Wall Art,Home Decor,Nordvik,179.99,71.06
+26,LF-0026,Modern Wall Art C,Wall Art,Home Decor,Brightline,207.99,85.81
+27,LF-0027,Heritage Wall Art D,Wall Art,Home Decor,Casa Mira,191.99,78.57
+28,LF-0028,Classic Wall Art E,Wall Art,Home Decor,Brightline,139.99,66.57
+29,LF-0029,Marble Mirror A,Mirrors,Home Decor,Casa Mira,138.99,66.78
+30,LF-0030,Linen Mirror B,Mirrors,Home Decor,Brightline,30.99,12.86
+31,LF-0031,Urban Mirror C,Mirrors,Home Decor,Larkfield,75.99,33.92
+32,LF-0032,Velvet Mirror D,Mirrors,Home Decor,Larkfield,41.99,17.85
+33,LF-0033,Heritage Mirror E,Mirrors,Home Decor,Larkfield,35.99,12.89
+34,LF-0034,Urban Vase A,Vases,Home Decor,Brightline,124.99,59.11
+35,LF-0035,Urban Vase B,Vases,Home Decor,Oakhaven,30.99,11.58
+36,LF-0036,Linen Vase C,Vases,Home Decor,Casa Mira,22.99,10.26
+37,LF-0037,Heritage Vase D,Vases,Home Decor,Larkfield,19.99,8.61
+38,LF-0038,Oak Vase E,Vases,Home Decor,Larkfield,72.99,30.54
+39,LF-0039,Linen Rug A,Rugs,Home Decor,Brightline,20.99,7.49
+40,LF-0040,Velvet Rug B,Rugs,Home Decor,Oakhaven,41.99,20.29
+41,LF-0041,Modern Rug C,Rugs,Home Decor,Nordvik,78.99,34.43
+42,LF-0042,Oak Rug D,Rugs,Home Decor,Oakhaven,165.99,77.81
+43,LF-0043,Slate Rug E,Rugs,Home Decor,Oakhaven,20.99,8.47
+44,LF-0044,Urban Rug F,Rugs,Home Decor,Brightline,193.99,94.67
+45,LF-0045,Marble Rug G,Rugs,Home Decor,Nordvik,30.99,12.3
+46,LF-0046,Slate Cookware A,Cookware,Kitchen & Dining,Brightline,23.99,12.83
+47,LF-0047,Linen Cookware B,Cookware,Kitchen & Dining,Brightline,44.99,25.57
+48,LF-0048,Urban Cookware C,Cookware,Kitchen & Dining,Oakhaven,146.99,72.16
+49,LF-0049,Velvet Cookware D,Cookware,Kitchen & Dining,Oakhaven,128.99,75.86
+50,LF-0050,Heritage Cookware E,Cookware,Kitchen & Dining,Oakhaven,223.99,107.57
+51,LF-0051,Coastal Cookware F,Cookware,Kitchen & Dining,Brightline,19.99,12.13
+52,LF-0052,Coastal Tableware A,Tableware,Kitchen & Dining,Oakhaven,56.99,33.48
+53,LF-0053,Linen Tableware B,Tableware,Kitchen & Dining,Casa Mira,36.99,19.64
+54,LF-0054,Velvet Tableware C,Tableware,Kitchen & Dining,Casa Mira,45.99,26.13
+55,LF-0055,Heritage Tableware D,Tableware,Kitchen & Dining,Nordvik,17.99,10.99
+56,LF-0056,Marble Tableware E,Tableware,Kitchen & Dining,Oakhaven,16.99,8.74
+57,LF-0057,Slate Tableware F,Tableware,Kitchen & Dining,Brightline,259.99,133.91
+58,LF-0058,Velvet Tableware G,Tableware,Kitchen & Dining,Larkfield,99.99,53.87
+59,LF-0059,Slate Small Appliance A,Small Appliances,Kitchen & Dining,Casa Mira,65.99,36.6
+60,LF-0060,Modern Small Appliance B,Small Appliances,Kitchen & Dining,Larkfield,138.99,77.41
+61,LF-0061,Marble Small Appliance C,Small Appliances,Kitchen & Dining,Casa Mira,303.99,163.76
+62,LF-0062,Coastal Small Appliance D,Small Appliances,Kitchen & Dining,Nordvik,99.99,51.43
+63,LF-0063,Oak Small Appliance E,Small Appliances,Kitchen & Dining,Larkfield,137.99,83.0
+64,LF-0064,Coastal Small Appliance F,Small Appliances,Kitchen & Dining,Nordvik,37.99,22.35
+65,LF-0065,Urban Small Appliance G,Small Appliances,Kitchen & Dining,Nordvik,39.99,20.73
+66,LF-0066,Marble Glassware A,Glassware,Kitchen & Dining,Brightline,79.99,49.19
+67,LF-0067,Slate Glassware B,Glassware,Kitchen & Dining,Nordvik,25.99,14.31
+68,LF-0068,Urban Glassware C,Glassware,Kitchen & Dining,Larkfield,84.99,50.1
+69,LF-0069,Modern Glassware D,Glassware,Kitchen & Dining,Nordvik,220.99,116.62
+70,LF-0070,Slate Glassware E,Glassware,Kitchen & Dining,Oakhaven,41.99,21.04
+71,LF-0071,Oak Glassware F,Glassware,Kitchen & Dining,Oakhaven,239.99,118.06
+72,LF-0072,Classic Glassware G,Glassware,Kitchen & Dining,Larkfield,30.99,18.78
+73,LF-0073,Oak Duvet A,Duvets,Bedding & Bath,Oakhaven,67.99,32.6
+74,LF-0074,Slate Duvet B,Duvets,Bedding & Bath,Larkfield,26.99,13.48
+75,LF-0075,Modern Duvet C,Duvets,Bedding & Bath,Larkfield,67.99,34.09
+76,LF-0076,Oak Duvet D,Duvets,Bedding & Bath,Oakhaven,44.99,19.18
+77,LF-0077,Heritage Duvet E,Duvets,Bedding & Bath,Larkfield,21.99,11.33
+78,LF-0078,Urban Pillow A,Pillows,Bedding & Bath,Casa Mira,33.99,16.44
+79,LF-0079,Oak Pillow B,Pillows,Bedding & Bath,Larkfield,101.99,49.58
+80,LF-0080,Marble Pillow C,Pillows,Bedding & Bath,Brightline,45.99,19.06
+81,LF-0081,Modern Pillow D,Pillows,Bedding & Bath,Nordvik,58.99,22.95
+82,LF-0082,Oak Pillow E,Pillows,Bedding & Bath,Nordvik,76.99,33.68
+83,LF-0083,Urban Pillow F,Pillows,Bedding & Bath,Casa Mira,72.99,28.08
+84,LF-0084,Modern Pillow G,Pillows,Bedding & Bath,Brightline,52.99,21.01
+85,LF-0085,Linen Towel A,Towels,Bedding & Bath,Larkfield,39.99,20.48
+86,LF-0086,Oak Towel B,Towels,Bedding & Bath,Casa Mira,35.99,14.8
+87,LF-0087,Marble Towel C,Towels,Bedding & Bath,Larkfield,19.99,8.49
+88,LF-0088,Oak Towel D,Towels,Bedding & Bath,Nordvik,21.99,8.37
+89,LF-0089,Linen Towel E,Towels,Bedding & Bath,Oakhaven,84.99,33.98
+90,LF-0090,Linen Towel F,Towels,Bedding & Bath,Casa Mira,43.99,22.74
+91,LF-0091,Linen Towel G,Towels,Bedding & Bath,Nordvik,88.99,40.88
+92,LF-0092,Slate Bath Mat A,Bath Mats,Bedding & Bath,Nordvik,92.99,46.1
+93,LF-0093,Slate Bath Mat B,Bath Mats,Bedding & Bath,Oakhaven,36.99,18.45
+94,LF-0094,Velvet Bath Mat C,Bath Mats,Bedding & Bath,Brightline,30.99,13.13
+95,LF-0095,Linen Bath Mat D,Bath Mats,Bedding & Bath,Casa Mira,77.99,31.79
+96,LF-0096,Coastal Bath Mat E,Bath Mats,Bedding & Bath,Casa Mira,30.99,13.82
+97,LF-0097,Urban Bath Mat F,Bath Mats,Bedding & Bath,Larkfield,210.99,87.87
+98,LF-0098,Modern Bath Mat G,Bath Mats,Bedding & Bath,Brightline,90.99,36.65
+99,LF-0099,Marble Floor Lamp A,Floor Lamps,Lighting,Larkfield,45.99,20.02
+100,LF-0100,Modern Floor Lamp B,Floor Lamps,Lighting,Oakhaven,230.99,104.54
+101,LF-0101,Velvet Floor Lamp C,Floor Lamps,Lighting,Larkfield,154.99,70.61
+102,LF-0102,Velvet Floor Lamp D,Floor Lamps,Lighting,Nordvik,111.99,50.12
+103,LF-0103,Marble Floor Lamp E,Floor Lamps,Lighting,Brightline,362.99,181.14
+104,LF-0104,Slate Floor Lamp F,Floor Lamps,Lighting,Oakhaven,314.99,162.37
+105,LF-0105,Urban Floor Lamp G,Floor Lamps,Lighting,Oakhaven,212.99,100.98
+106,LF-0106,Oak Table Lamp A,Table Lamps,Lighting,Casa Mira,70.99,37.45
+107,LF-0107,Modern Table Lamp B,Table Lamps,Lighting,Casa Mira,88.99,40.25
+108,LF-0108,Coastal Table Lamp C,Table Lamps,Lighting,Larkfield,162.99,72.7
+109,LF-0109,Velvet Table Lamp D,Table Lamps,Lighting,Brightline,73.99,33.4
+110,LF-0110,Classic Table Lamp E,Table Lamps,Lighting,Larkfield,39.99,18.99
+111,LF-0111,Marble Table Lamp F,Table Lamps,Lighting,Oakhaven,74.99,32.27
+112,LF-0112,Coastal Table Lamp G,Table Lamps,Lighting,Casa Mira,215.99,106.76
+113,LF-0113,Modern Pendant A,Pendants,Lighting,Larkfield,66.99,34.96
+114,LF-0114,Oak Pendant B,Pendants,Lighting,Casa Mira,94.99,42.31
+115,LF-0115,Velvet Pendant C,Pendants,Lighting,Nordvik,258.99,118.93
+116,LF-0116,Heritage Pendant D,Pendants,Lighting,Nordvik,38.99,18.74
+117,LF-0117,Urban Pendant E,Pendants,Lighting,Casa Mira,239.99,119.33
+118,LF-0118,Linen Pendant F,Pendants,Lighting,Brightline,304.99,127.08
+119,LF-0119,Linen Pendant G,Pendants,Lighting,Casa Mira,231.99,113.99
+120,LF-0120,Marble Garden Furniture A,Garden Furniture,Outdoor,Nordvik,329.99,206.08
+121,LF-0121,Modern Garden Furniture B,Garden Furniture,Outdoor,Larkfield,63.99,31.79
+122,LF-0122,Marble Garden Furniture C,Garden Furniture,Outdoor,Nordvik,396.99,232.82
+123,LF-0123,Classic Garden Furniture D,Garden Furniture,Outdoor,Oakhaven,111.99,57.17
+124,LF-0124,Slate Garden Furniture E,Garden Furniture,Outdoor,Larkfield,117.99,59.88
+125,LF-0125,Velvet Planter A,Planters,Outdoor,Oakhaven,310.99,163.94
+126,LF-0126,Modern Planter B,Planters,Outdoor,Casa Mira,540.99,282.43
+127,LF-0127,Heritage Planter C,Planters,Outdoor,Casa Mira,67.99,33.32
+128,LF-0128,Heritage Planter D,Planters,Outdoor,Oakhaven,38.99,22.67
+129,LF-0129,Coastal Planter E,Planters,Outdoor,Casa Mira,467.99,273.43
+130,LF-0130,Classic Planter F,Planters,Outdoor,Brightline,444.99,246.76
+131,LF-0131,Modern BBQ & Grill A,BBQ & Grills,Outdoor,Oakhaven,847.99,510.61
+132,LF-0132,Slate BBQ & Grill B,BBQ & Grills,Outdoor,Larkfield,67.99,33.48
+133,LF-0133,Marble BBQ & Grill C,BBQ & Grills,Outdoor,Oakhaven,59.99,35.43
+134,LF-0134,Urban BBQ & Grill D,BBQ & Grills,Outdoor,Casa Mira,42.99,26.16
+135,LF-0135,Coastal BBQ & Grill E,BBQ & Grills,Outdoor,Oakhaven,75.99,39.63
+136,LF-0136,Heritage BBQ & Grill F,BBQ & Grills,Outdoor,Oakhaven,54.99,28.86
+137,LF-0137,Oak BBQ & Grill G,BBQ & Grills,Outdoor,Brightline,819.99,413.47
